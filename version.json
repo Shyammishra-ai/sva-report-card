@@ -1,0 +1,6 @@
+{
+  "versionCode": 5,
+  "versionName": "5.0",
+  "apkUrl": "https://github.com/Shyammishra-ai/sva-report-card/releases/download/v5.0/ver_5_sva_reportcard.apk",
+  "releaseNotes": "Added automatic in-app update checker with one-tap Update Now installer."
+}
