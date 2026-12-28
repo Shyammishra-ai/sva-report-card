@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloading SVA Report Card App...</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#0f172a; color:#fff; display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; text-align:center; }
+    .box { background:#1e293b; border:2px solid #e5b842; border-radius:18px; padding:28px 22px; max-width:380px; width:100%; }
+    h2 { margin:0 0 8px; font-size:20px; }
+    p { color:#cbd5e1; font-size:13.5px; margin:0 0 18px; }
+    a.btn { display:inline-block; background:linear-gradient(90deg,#f8e08e,#d49d2a); color:#1b1605; text-decoration:none; font-weight:800; padding:12px 24px; border-radius:999px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ST. VINCENT'S ACADEMY</h2>
+    <p id="msg">Starting download for <b>SVA Report Card App</b>...</p>
+    <a class="btn" id="dlBtn" href="https://github.com/Shyammishra-ai/sva-report-card/releases/download/v6.0/ver_6_sva_reportcard.apk">Tap Here to Download APK</a>
+  </div>
+  <script>
+    fetch('version.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(j => {
+        const url = (j && j.apkUrl) ? j.apkUrl : 'https://github.com/Shyammishra-ai/sva-report-card/releases/download/v6.0/ver_6_sva_reportcard.apk';
+        document.getElementById('dlBtn').href = url;
+        document.getElementById('msg').innerHTML = 'Downloading <b>SVA Report Card App v' + (j.versionName || '') + '</b>...';
+        window.location.replace(url);
+      })
+      .catch(() => { window.location.replace('https://github.com/Shyammishra-ai/sva-report-card/releases/download/v6.0/ver_6_sva_reportcard.apk'); });
+  </script>
+</body>
+</html>
