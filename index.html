@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ST. VINCENT'S ACADEMY — Report Card Portal</title>
   <script>
-    // Banner-free API bridge to Google Apps Script backend
     const SVA_API_URL = "https://script.google.com/macros/s/AKfycbxb3qwbkrF3pFWzfgY2R1HG3lDVKsEnT-j1t5-vlIY4GJm6d3VLG9r2CjwFELLNwMo51A/exec";
     function makeGasRunner_() {
       let okCb = () => {}, errCb = (e) => console.error(e);
@@ -38,263 +37,147 @@
     :root {
       --gold-1: #f7d774;
       --gold-2: #e5b842;
-      --gold-3: #c79325;
       --gold-grad: linear-gradient(90deg, #f8e08e 0%, #eab949 50%, #d49d2a 100%);
 
       /* LIGHT MODE — CISCE (Royal Blue) */
       --bg: #eef2fb;
-      --surface: rgba(255, 255, 255, 0.94);
+      --surface: #ffffff;
       --surface-alt: #f4f7fd;
       --text: #0f172a;
       --muted: #475569;
       --border: #c7d4ea;
       --primary: #1d4ed8;
-      --primary-deep: #172554;
+      --chk-accent: #64748b; /* GREY checkboxes in light mode */
       --hero-grad: linear-gradient(155deg, #1b1f63 0%, #1e3a8a 48%, #0c62b8 100%);
       --hdr-grad: linear-gradient(120deg, #191d5e 0%, #1e3a8a 55%, #0e63b4 100%);
       --accent: #0f766e;
       --danger: #dc2626;
-      --chip-bg: #e0ecff;
-      --chip-border: #93c5fd;
       --glass-card: rgba(255, 255, 255, 0.16);
       --glass-border: rgba(255, 255, 255, 0.34);
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
     }
 
-    /* DARK MODE — CISCE (Royal Blue) */
+    /* TRUE BLACK DARK MODE — CISCE */
     [data-theme="dark"] {
-      --bg: #0a1026;
-      --surface: #121c3a;
-      --surface-alt: #18254a;
-      --text: #eef2ff;
-      --muted: #9fb0d4;
-      --border: #2a3c6b;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-alt: #121212;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262626;
       --primary: #60a5fa;
-      --primary-deep: #0b1330;
-      --hero-grad: linear-gradient(155deg, #14174a 0%, #1b3175 48%, #0b4f96 100%);
-      --hdr-grad: linear-gradient(120deg, #121647 0%, #1a3276 55%, #0d4f94 100%);
+      --chk-accent: #27272a; /* BLACK/CHARCOAL checkboxes in dark mode */
+      --hero-grad: linear-gradient(160deg, #000000 0%, #0f172a 55%, #1e3a8a 100%);
+      --hdr-grad: linear-gradient(120deg, #000000 0%, #0d1b3e 65%, #1e3a8a 100%);
       --accent: #14b8a6;
       --danger: #f87171;
-      --chip-bg: #1b2a52;
-      --chip-border: #60a5fa;
-      --glass-card: rgba(255, 255, 255, 0.12);
-      --glass-border: rgba(255, 255, 255, 0.28);
-      --shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      --glass-card: rgba(0, 0, 0, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.2);
     }
 
-    /* LIGHT MODE — CBSE (Olive / Forest Green) */
+    /* LIGHT MODE — CBSE (Olive Green) */
     [data-board="CBSE"] {
       --bg: #eff4ea;
-      --surface: rgba(255, 255, 255, 0.95);
+      --surface: #ffffff;
       --surface-alt: #f4f8ef;
       --border: #c5d4b2;
       --primary: #4d6b24;
-      --primary-deep: #1e2d10;
+      --chk-accent: #64748b; /* GREY checkboxes in light mode */
       --hero-grad: linear-gradient(155deg, #1d2d12 0%, #3d5a1e 50%, #658630 100%);
       --hdr-grad: linear-gradient(120deg, #1e2e12 0%, #3e5b1f 55%, #5f7f2d 100%);
       --accent: #3f6212;
-      --chip-bg: #e7f0d8;
-      --chip-border: #84a94c;
     }
 
-    /* DARK MODE — CBSE (Olive / Forest Green) */
+    /* TRUE BLACK DARK MODE — CBSE (Olive Green accents on Black) */
     [data-theme="dark"][data-board="CBSE"] {
-      --bg: #0c1409;
-      --surface: #142010;
-      --surface-alt: #1c2c16;
-      --text: #edf4e4;
-      --muted: #a4b88e;
-      --border: #304724;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-alt: #11150e;
+      --text: #eef4e6;
+      --muted: #9ca3af;
+      --border: #2a3322;
       --primary: #a3c95c;
-      --primary-deep: #0b1208;
-      --hero-grad: linear-gradient(155deg, #131e0d 0%, #2d4416 50%, #4d6b24 100%);
-      --hdr-grad: linear-gradient(120deg, #121c0c 0%, #2b4216 55%, #496622 100%);
+      --chk-accent: #27272a;
+      --hero-grad: linear-gradient(160deg, #000000 0%, #141f0d 55%, #3d5a1e 100%);
+      --hdr-grad: linear-gradient(120deg, #000000 0%, #16230e 65%, #3d5a1e 100%);
       --accent: #84cc16;
-      --chip-bg: #1e2f16;
-      --chip-border: #84a94c;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; transition: background .3s, color .3s; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; transition: background .25s, color .25s; }
     .hidden { display: none !important; }
 
-    /* ========== HERO LOGIN SCREEN (ROYAL BLUE/GREEN + GOLD GLASS) ========== */
+    /* HERO LOGIN */
     .hero-screen {
-      min-height: 100vh;
-      background: var(--hero-grad);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 18px 28px;
-      color: #fff;
-      transition: background .4s;
+      min-height: 100vh; background: var(--hero-grad); position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 18px 28px; color: #fff;
     }
     .ribbon-tl { position: absolute; top: 0; left: 0; width: 150px; height: 150px; pointer-events: none; }
     .ribbon-br { position: absolute; bottom: 0; right: 0; width: 170px; height: 170px; pointer-events: none; }
-
-    .hero-top-bar {
-      width: 100%; max-width: 420px;
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; z-index: 3;
-    }
-    .board-switch-mini {
-      display: inline-flex; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px; padding: 3px; gap: 2px;
-    }
-    .board-switch-mini button {
-      background: transparent; color: rgba(255,255,255,0.85); border: none; border-radius: 999px;
-      padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
+    .hero-top-bar { width: 100%; max-width: 420px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; z-index: 3; }
+    .board-switch-mini { display: inline-flex; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 3px; gap: 2px; }
+    .board-switch-mini button { background: transparent; color: rgba(255,255,255,0.85); border: none; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .board-switch-mini button.active { background: var(--gold-grad); color: #1b1605; }
-
-    .sun-moon-pill {
-      display: inline-flex; align-items: center; gap: 2px; cursor: pointer;
-      background: rgba(255,255,255,0.18); border: 1.5px solid var(--gold-1);
-      border-radius: 999px; padding: 3px; backdrop-filter: blur(8px);
-    }
-    .sm-dot {
-      width: 26px; height: 22px; border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
-      transition: background .25s;
-    }
+    .sun-moon-pill { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; background: rgba(255,255,255,0.18); border: 1.5px solid var(--gold-1); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
+    .sm-dot { width: 26px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
     [data-theme="light"] .sm-sun { background: #fff; }
-    [data-theme="dark"] .sm-moon { background: #1e293b; }
+    [data-theme="dark"] .sm-moon { background: #000; }
 
-    .hero-crest {
-      width: 128px; height: 128px; object-fit: contain;
-      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.38));
-      z-index: 2; margin-bottom: 6px;
-    }
-    .hero-school {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 24px; font-weight: 800; letter-spacing: 0.7px;
-      text-align: center; margin: 0 0 8px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-      z-index: 2;
-    }
-    .gold-pill {
-      background: var(--gold-grad); color: #1f1907;
-      font-weight: 800; font-size: 12.5px; letter-spacing: 1.4px;
-      padding: 6px 22px; border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
-      z-index: 2; margin-bottom: 7px;
-    }
-    .motto {
-      font-size: 11px; font-weight: 700; letter-spacing: 3.2px;
-      color: var(--gold-1); display: flex; align-items: center; gap: 10px;
-      margin-bottom: 18px; z-index: 2;
-    }
-    .motto::before, .motto::after {
-      content: ""; width: 26px; height: 1.5px; background: var(--gold-1); opacity: .85;
-    }
+    .hero-crest { width: 128px; height: 128px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45)); z-index: 2; margin-bottom: 6px; }
+    .hero-school { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 800; letter-spacing: 0.7px; text-align: center; margin: 0 0 8px; z-index: 2; }
+    .gold-pill { background: var(--gold-grad); color: #1f1907; font-weight: 800; font-size: 12.5px; letter-spacing: 1.4px; padding: 6px 22px; border-radius: 999px; z-index: 2; margin-bottom: 7px; }
+    .motto { font-size: 11px; font-weight: 700; letter-spacing: 3.2px; color: var(--gold-1); display: flex; align-items: center; gap: 10px; margin-bottom: 18px; z-index: 2; }
+    .motto::before, .motto::after { content: ""; width: 26px; height: 1.5px; background: var(--gold-1); opacity: .85; }
 
     .glass-login {
-      width: 100%; max-width: 390px;
-      background: var(--glass-card);
-      border: 1.2px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 20px 20px 22px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.32);
-      z-index: 2;
-      text-align: center;
+      width: 100%; max-width: 390px; background: var(--glass-card); border: 1.2px solid var(--glass-border);
+      border-radius: 22px; padding: 20px 20px 22px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4); z-index: 2; text-align: center;
     }
-    .cap-badge {
-      width: 56px; height: 56px; border-radius: 50%;
-      margin: -4px auto 10px;
-      background: rgba(255,255,255,0.16);
-      border: 2px solid var(--gold-1);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-    }
-    .glass-login h2 { margin: 0 0 14px; font-size: 18px; font-weight: 700; letter-spacing: .2px; }
-    .pill-input {
-      position: relative; margin-bottom: 12px;
-    }
-    .pill-input svg.ico-l {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      width: 18px; height: 18px; stroke: rgba(255,255,255,0.9); fill: none; stroke-width: 1.9;
-    }
-    .pill-input .eye-btn {
-      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; color: rgba(255,255,255,0.85); cursor: pointer; font-size: 15px; padding: 4px;
-    }
-    .pill-input input {
-      width: 100%; padding: 12px 42px 12px 44px;
-      border-radius: 999px;
-      border: 1.4px solid rgba(255,255,255,0.48);
-      background: rgba(255,255,255,0.10);
-      color: #fff; font-size: 14px; outline: none;
-    }
+    .cap-badge { width: 56px; height: 56px; border-radius: 50%; margin: -4px auto 10px; background: rgba(255,255,255,0.14); border: 2px solid var(--gold-1); display: flex; align-items: center; justify-content: center; }
+    .glass-login h2 { margin: 0 0 14px; font-size: 18px; font-weight: 700; }
+    .pill-input { position: relative; margin-bottom: 12px; }
+    .pill-input svg.ico-l { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: rgba(255,255,255,0.9); fill: none; stroke-width: 1.9; }
+    .pill-input .eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.85); cursor: pointer; font-size: 15px; padding: 4px; }
+    .pill-input input { width: 100%; padding: 12px 42px 12px 44px; border-radius: 999px; border: 1.4px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); color: #fff; font-size: 14px; outline: none; }
     .pill-input input::placeholder { color: rgba(255,255,255,0.72); }
-    .pill-input input:focus { border-color: var(--gold-1); background: rgba(255,255,255,0.16); }
+    .pill-input input:focus { border-color: var(--gold-1); }
 
-    .login-row {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12.5px; margin: 2px 4px 16px;
-    }
-    .login-row label { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: #fff; cursor: pointer; text-transform: none; font-weight: 500; font-size: 12.5px; }
-    .login-row input[type=checkbox] { width: 15px; height: 15px; accent-color: #eab949; margin: 0; }
-    .forgot-link { color: var(--gold-1); font-weight: 600; text-decoration: none; cursor: pointer; background: none; border: none; font-size: 12.5px; padding: 0; }
-
-    .gold-cta {
-      width: 100%; padding: 13px; border: none; border-radius: 999px;
-      background: var(--gold-grad); color: #1b1605;
-      font-size: 15px; font-weight: 800; letter-spacing: 1px;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .gold-cta:active { transform: scale(0.98); }
+    .login-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin: 2px 4px 16px; }
+    .login-row label { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: #fff; cursor: pointer; font-weight: 500; }
+    .login-row input[type=checkbox] { width: 15px; height: 15px; accent-color: #64748b; margin: 0; }
+    .forgot-link { color: var(--gold-1); font-weight: 700; cursor: pointer; background: none; border: none; font-size: 12.5px; padding: 0; }
+    .gold-cta { width: 100%; padding: 13px; border: none; border-radius: 999px; background: var(--gold-grad); color: #1b1605; font-size: 15px; font-weight: 800; letter-spacing: 1px; cursor: pointer; }
     .hero-note { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.75); }
 
-    /* ========== INNER HEADER & PORTAL ========== */
-    header {
-      background: var(--hdr-grad); color: #fff;
-      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--gold-2);
-      transition: background .35s;
-    }
-    .hdr-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .logo-top { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.35)); flex-shrink: 0; }
-    .hdr-title { font-family: Georgia, serif; font-size: 14.5px; font-weight: 800; letter-spacing: .3px; }
-    .hdr-sub { font-size: 11px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .hdr-actions { display: flex; align-items: center; gap: 6px; }
-    .icon-btn {
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
+    /* MODAL */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal-card { background: var(--surface); color: var(--text); border: 1.5px solid var(--gold-2); border-radius: 16px; padding: 20px; width: 100%; max-width: 390px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .modal-card h3 { margin: 0 0 8px; }
 
-    nav {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      display: flex; overflow-x: auto; padding: 0 8px;
-    }
-    nav button {
-      background: none; border: none; padding: 12px 14px; font-weight: 700; font-size: 13px;
-      color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
-    }
+    /* HEADER & PORTAL */
+    header { background: var(--hdr-grad); color: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--gold-2); }
+    .hdr-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .logo-top { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+    .hdr-title { font-family: Georgia, serif; font-size: 14.5px; font-weight: 800; }
+    .hdr-sub { font-size: 11px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 6px; }
+    nav button { background: none; border: none; padding: 12px 12px; font-weight: 700; font-size: 12.5px; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
     nav button.active { color: var(--primary); border-bottom-color: var(--gold-2); }
 
-    .wrap { max-width: 1100px; margin: 14px auto; padding: 0 12px 36px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 15px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .wrap { max-width: 1140px; margin: 14px auto; padding: 0 12px 36px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
     label.fld { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
-    select, input[type=text], input[type=number] {
+    select, input[type=text], input[type=email], input[type=password], input[type=number] {
       width: 100%; padding: 9px 11px; border: 1.2px solid var(--border); border-radius: 10px;
       font-size: 13.5px; background: var(--surface-alt); color: var(--text);
     }
-    .btn {
-      background: var(--hdr-grad); color: #fff; border: none; padding: 9px 15px;
-      border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 13px;
-    }
+    .btn { background: var(--hdr-grad); color: #fff; border: none; padding: 9px 15px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 13px; }
     .btn.gold { background: var(--gold-grad); color: #1b1605; }
-    .btn.green { background: #0f766e; color: #fff; }
     .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
     .term-pills { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; }
@@ -306,11 +189,7 @@
     .pfill.overdue { background: var(--danger); }
 
     .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-    .task-card {
-      border: 1.2px solid var(--border); border-radius: 12px; padding: 12px;
-      background: var(--surface-alt); cursor: pointer; transition: transform .12s, border-color .15s;
-    }
-    .task-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .task-card { border: 1.2px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-alt); cursor: pointer; }
     .task-card.cbse { border-left: 4px solid #658630; }
     .task-card.cisce { border-left: 4px solid #1d4ed8; }
     .board-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; margin-right: 4px; }
@@ -321,34 +200,40 @@
     .pill.pend { background: #fef3c7; color: #92400e; }
     .pill.over { background: #fee2e2; color: #991b1b; }
 
+    /* CUSTOM CHECKBOXES: GREY IN LIGHT MODE, BLACK IN DARK MODE */
     .select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin-top: 6px; }
-    .chk-item {
-      display: flex; align-items: center; gap: 7px; padding: 7px 10px;
-      border: 1px solid var(--border); border-radius: 9px; background: var(--surface-alt); font-size: 12.5px; cursor: pointer;
+    .chk-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-alt); font-size: 12.5px; cursor: pointer; }
+    .chk-item input[type=checkbox] {
+      appearance: none; -webkit-appearance: none; width: 16px; height: 16px; flex-shrink: 0;
+      border: 2px solid #9ca3af; border-radius: 4px; background: var(--surface); margin: 0; position: relative; cursor: pointer;
     }
-    .chk-item input { width: auto; margin: 0; accent-color: var(--primary); }
+    .chk-item input[type=checkbox]:checked {
+      background: #64748b; border-color: #64748b;
+    }
+    [data-theme="dark"] .chk-item input[type=checkbox]:checked {
+      background: #000000; border-color: #9ca3af;
+    }
+    .chk-item input[type=checkbox]:checked::after {
+      content: "✓"; color: #fff; font-size: 11px; font-weight: 900;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%);
+    }
+
+    .sync-badge { background: rgba(20,184,166,0.16); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 800; display: inline-block; }
 
     .scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
     th, td { border: 1px solid var(--border); padding: 5px 4px; text-align: center; }
-    th { background: #0f172a; color: #fff; position: sticky; top: 0; z-index: 1; }
-    [data-board="CBSE"] th { background: #263814; }
+    th { background: #1e293b; color: #fff; position: sticky; top: 0; z-index: 1; font-size: 11px; }
+    [data-theme="dark"] th { background: #000000; color: var(--gold-1); }
+    [data-board="CBSE"] th { background: #2d4416; }
+    [data-theme="dark"][data-board="CBSE"] th { background: #000000; color: #a3c95c; }
     td.left { text-align: left; }
-    table input[type=number] {
-      width: 58px; min-width: 56px; padding: 6px 3px; font-size: 13px;
-      font-weight: 700; text-align: center; -moz-appearance: textfield;
-    }
+    table input[type=number] { width: 56px; min-width: 52px; padding: 6px 3px; font-size: 13px; font-weight: 700; text-align: center; -moz-appearance: textfield; }
     table input[type=number]::-webkit-outer-spin-button,
     table input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     table select { min-width: 60px; padding: 5px 3px; font-size: 12px; }
 
-    .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; border: 1px solid var(--gold-2);
-      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      display: none; z-index: 999; max-width: 90vw; text-align: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; border: 1px solid var(--gold-2); padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600; display: none; z-index: 9999; max-width: 90vw; text-align: center; }
   </style>
 </head>
 <body>
@@ -358,20 +243,18 @@
     <svg class="ribbon-tl" viewBox="0 0 180 180" fill="none">
       <defs><linearGradient id="gtl" x1="0" y1="0" x2="180" y2="180"><stop offset="0%" stop-color="#f8e08e"/><stop offset="60%" stop-color="#d49d2a"/><stop offset="100%" stop-color="rgba(212,157,42,0)"/></linearGradient></defs>
       <path d="M0 0 H100 Q45 40 0 120 Z" fill="url(#gtl)" opacity="0.9"/>
-      <path d="M0 0 H145 Q65 55 0 155" stroke="#f8e08e" stroke-width="2" opacity="0.55"/>
     </svg>
     <svg class="ribbon-br" viewBox="0 0 180 180" fill="none">
       <defs><linearGradient id="gbr" x1="180" y1="180" x2="0" y2="0"><stop offset="0%" stop-color="#f8e08e"/><stop offset="60%" stop-color="#d49d2a"/><stop offset="100%" stop-color="rgba(212,157,42,0)"/></linearGradient></defs>
       <path d="M180 180 H60 Q130 135 180 55 Z" fill="url(#gbr)" opacity="0.9"/>
-      <path d="M180 180 H35 Q120 120 180 25" stroke="#f8e08e" stroke-width="2" opacity="0.55"/>
     </svg>
 
     <div class="hero-top-bar">
-      <div class="board-switch-mini" title="Preview Board Theme">
+      <div class="board-switch-mini">
         <button id="loginBtnCISCE" class="active" onclick="setBoard('CISCE')">CISCE</button>
         <button id="loginBtnCBSE" onclick="setBoard('CBSE')">CBSE</button>
       </div>
-      <div class="sun-moon-pill" onclick="toggleTheme()" title="Toggle Light / Dark Mode">
+      <div class="sun-moon-pill" onclick="toggleTheme()">
         <span class="sm-dot sm-sun">☀️</span>
         <span class="sm-dot sm-moon">🌙</span>
       </div>
@@ -384,10 +267,7 @@
 
     <div class="glass-login">
       <div class="cap-badge">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-        </svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       </div>
       <h2>Login to Your Account</h2>
       <div class="pill-input">
@@ -397,18 +277,38 @@
       <div class="pill-input">
         <svg class="ico-l" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         <input type="password" id="loginPin" placeholder="4-Digit PIN" onkeydown="if(event.key==='Enter') doLogin()" />
-        <button class="eye-btn" type="button" onclick="togglePin()" title="Show/Hide PIN">👁️</button>
+        <button class="eye-btn" type="button" onclick="togglePin()">👁️</button>
       </div>
       <div class="login-row">
         <label><input type="checkbox" id="rememberMe" checked /> Remember Me</label>
-        <button class="forgot-link" type="button" onclick="toast('Contact the Principal / Admin to reset your PIN.', 4000)">Forgot PIN?</button>
+        <button class="forgot-link" type="button" onclick="openForgotModal()">Forgot PIN?</button>
       </div>
       <button class="gold-cta" onclick="doLogin()">&#10140; LOGIN</button>
       <div class="hero-note">First-time teachers are registered automatically &bull; Session 2026-27</div>
     </div>
   </div>
 
-  <!-- SHARED HEADER FOR PROFILE & PORTAL -->
+  <!-- FORGOT PIN EMAIL OTP MODAL -->
+  <div id="forgotModal" class="modal-bg hidden">
+    <div class="modal-card">
+      <h3>Reset PIN via Email OTP</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">Enter your registered school email to receive a 6-digit OTP.</p>
+      <label class="fld">Email Address</label>
+      <input type="email" id="otpEmail" placeholder="teacher@school.edu" style="margin-bottom:10px" />
+      <button class="btn gold" style="width:100%;margin-bottom:12px" onclick="requestOtp()">Send 6-Digit OTP</button>
+
+      <div id="otpStep2" class="hidden" style="border-top:1px solid var(--border);padding-top:12px">
+        <label class="fld">6-Digit OTP</label>
+        <input type="text" id="otpCode" placeholder="Enter OTP from email" style="margin-bottom:8px" />
+        <label class="fld">New PIN (4+ digits)</label>
+        <input type="password" id="otpNewPin" placeholder="Enter new PIN" style="margin-bottom:12px" />
+        <button class="btn" style="width:100%" onclick="submitOtpReset()">Reset PIN</button>
+      </div>
+      <button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeForgotModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
   <header id="appHeader" class="hidden">
     <div class="hdr-left">
       <button class="icon-btn" onclick="goBack()">&larr; Back</button>
@@ -425,31 +325,22 @@
     </div>
   </header>
 
-  <!-- SCREEN 2: TEACHER PROFILE (CLASS-WISE SUBJECTS) -->
+  <!-- SCREEN 2: PROFILE -->
   <div id="screen-profile" class="wrap hidden">
     <div class="card" style="max-width:860px;margin:0 auto">
       <h2 style="margin:0 0 4px">Teacher Profile</h2>
       <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px">
-        Your name &amp; login email are recorded for the Principal/Admin on every upload. Choose exact subjects for each class &amp; section you teach.
+        Your name &amp; login email are recorded for the Principal/Admin on every upload.
       </p>
       <div class="grid" style="margin-bottom:14px">
-        <div>
-          <label class="fld">Full Name *</label>
-          <input type="text" id="profName" placeholder="e.g. Ananya Roy" />
-        </div>
-        <div>
-          <label class="fld">Class Teacher Of (Only One)</label>
-          <select id="profCT"><option value="NA">N.A. (Not Applicable)</option></select>
-        </div>
+        <div><label class="fld">Full Name *</label><input type="text" id="profName" placeholder="e.g. Ananya Roy" /></div>
+        <div><label class="fld">Class Teacher Of (Only One)</label><select id="profCT"><option value="NA">N.A. (Not Applicable)</option></select></div>
       </div>
-
-      <label class="fld">Classes &amp; Sections Teaching (Both CISCE &amp; CBSE allowed)</label>
+      <label class="fld">Classes &amp; Sections Teaching</label>
       <div id="profClassesCISCE" style="margin-bottom:10px"></div>
       <div id="profClassesCBSE" style="margin-bottom:14px"></div>
-
       <label class="fld">Subjects Teaching — Class &amp; Section Wise</label>
       <div id="profSubjectsWrap"></div>
-
       <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn gold" onclick="saveProfile()">Save Profile &amp; Open My Uploads &rarr;</button>
         <button class="btn ghost" onclick="goScreen('portal')" id="profCancelBtn">Cancel</button>
@@ -457,16 +348,17 @@
     </div>
   </div>
 
-  <!-- SCREEN 3: ULTRA-CLEAN TEACHER PORTAL (3 TABS ONLY) -->
+  <!-- SCREEN 3: PORTAL -->
   <div id="screen-portal" class="hidden">
     <nav>
       <button class="active" data-tab="myuploads" onclick="showTab('myuploads', this)">My Uploads</button>
       <button data-tab="marks" onclick="showTab('marks', this)">Enter Marks</button>
-      <button data-tab="ct" id="navBtnCT" onclick="showTab('ct', this)">Class Teacher</button>
+      <button data-tab="attdisc" id="navBtnAD" onclick="showTab('attdisc', this)">Att &amp; Discipline</button>
+      <button data-tab="pd" id="navBtnPD" onclick="showTab('pd', this)">Personality Dev</button>
     </nav>
 
     <div class="wrap">
-      <!-- TAB 1: MY UPLOADS & PERSONAL PROGRESS -->
+      <!-- TAB 1: MY UPLOADS -->
       <div id="tab-myuploads" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div>
@@ -485,36 +377,18 @@
         <div class="task-grid" id="myTaskCards"></div>
       </div>
 
-      <!-- SHARED PICKER FOR MARKS & CLASS TEACHER -->
+      <!-- SHARED PICKER -->
       <div id="sharedPicker" class="card hidden">
         <div class="grid">
-          <div>
-            <label class="fld">Board</label>
-            <select id="boardSel" onchange="onBoardSelectChange()">
-              <option value="CISCE">CISCE (ICSE)</option>
-              <option value="CBSE">CBSE</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Class / Section</label>
-            <select id="classSel" onchange="onClassChange()"></select>
-          </div>
-          <div>
-            <label class="fld">Term</label>
-            <select id="termSel" onchange="setTerm(this.value)">
-              <option value="SEM_1">SEM 1</option>
-              <option value="SEM_2">SEM 2</option>
-            </select>
-          </div>
-          <div id="subjectBox">
-            <label class="fld">Subject</label>
-            <select id="subjectSel" onchange="loadMarksGrid()"></select>
-          </div>
+          <div><label class="fld">Board</label><select id="boardSel" onchange="onBoardSelectChange()"><option value="CISCE">CISCE (ICSE)</option><option value="CBSE">CBSE</option></select></div>
+          <div><label class="fld">Class / Section</label><select id="classSel" onchange="onClassChange()"></select></div>
+          <div><label class="fld">Term</label><select id="termSel" onchange="setTerm(this.value)"><option value="SEM_1">SEM 1</option><option value="SEM_2">SEM 2</option></select></div>
+          <div id="subjectBox"><label class="fld">Subject</label><select id="subjectSel" onchange="loadMarksGrid()"></select></div>
         </div>
         <div id="modeNote" style="font-size:12px;color:var(--primary);font-weight:700;margin-top:8px"></div>
       </div>
 
-      <!-- TAB 2: ENTER SUBJECT MARKS -->
+      <!-- TAB 2: ENTER MARKS -->
       <div id="tab-marks" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0">Enter Subject Marks</h3>
@@ -523,16 +397,31 @@
         <div class="scroll" id="marksTableWrap">Select a class &amp; subject.</div>
       </div>
 
-      <!-- TAB 3: CLASS TEACHER PANEL (ONLY FOR ASSIGNED CLASS TEACHERS) -->
-      <div id="tab-ct" class="card hidden">
+      <!-- TAB 3: ATTENDANCE & DISCIPLINE CALCULATOR (CLASS TEACHER ONLY) -->
+      <div id="tab-attdisc" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0">Class Teacher Panel</h3>
-          <button class="btn gold" onclick="saveCT()">💾 Save Class Teacher Data</button>
+          <div>
+            <h3 style="margin:0">Attendance &amp; Discipline Calculator</h3>
+            <div style="font-size:12px;color:var(--muted)">Uses exact school Excel lookup formula — automatically syncs into <b>Personality Dev</b> tab!</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div style="width:120px"><label class="fld" style="margin-bottom:2px">Working Days</label><input type="number" id="globalWorkDays" min="1" max="365" value="94" oninput="applyGlobalWorkingDays()" /></div>
+            <button class="btn gold" onclick="saveAttDisc()">💾 Save &amp; Sync</button>
+          </div>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin:6px 0">
-          <b>Std 3+:</b> Attendance &amp; Discipline count toward percentage. <b>Up to Std 2:</b> Only Attendance (e.g. 56/70) is numeric + 6-domain HPC Remarks dropdowns.
-        </p>
-        <div class="scroll" id="ctTableWrap">Loading...</div>
+        <div class="scroll" id="adTableWrap">Loading...</div>
+      </div>
+
+      <!-- TAB 4: PERSONALITY DEVELOPMENT & REMARKS (CLASS TEACHER ONLY) -->
+      <div id="tab-pd" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <h3 style="margin:0">Personality Development &amp; Remarks</h3>
+            <div style="font-size:12px;color:var(--muted)">Calculated Attendance &amp; Discipline marks auto-sync here from <b>Att &amp; Discipline</b>.</div>
+          </div>
+          <button class="btn gold" onclick="savePD()">💾 Save PD &amp; Remarks</button>
+        </div>
+        <div class="scroll" id="pdTableWrap">Loading...</div>
       </div>
     </div>
   </div>
@@ -547,66 +436,119 @@
   let SELECTED_TERM = localStorage.getItem('sva_term') || 'SEM_1';
   let CURRENT_CLASS = null;
   let TEMP_CLASS_SUBJECTS = {};
+  let CT_CACHE = {}; // Shared in-memory cache so Att & Disc instantly syncs to PD tab
   let NAV_HISTORY = [];
   let IS_GOING_BACK = false;
   let CURRENT_SCREEN = 'login';
   let CURRENT_TAB = 'myuploads';
   const GRADES = ['', 'A+', 'A', 'B+', 'B', 'C+', 'C', 'D', 'E'];
 
-  function toast(msg, ms = 3000) {
+  const DEFAULT_ATT_BANDS = [
+    {min_pct:0,max_pct:19,marks:30},{min_pct:20,max_pct:24,marks:35},{min_pct:25,max_pct:29,marks:40},
+    {min_pct:30,max_pct:34,marks:45},{min_pct:35,max_pct:39,marks:50},{min_pct:40,max_pct:44,marks:55},
+    {min_pct:45,max_pct:49,marks:60},{min_pct:50,max_pct:54,marks:65},{min_pct:55,max_pct:59,marks:70},
+    {min_pct:60,max_pct:64,marks:75},{min_pct:65,max_pct:69,marks:80},{min_pct:70,max_pct:74,marks:85},
+    {min_pct:75,max_pct:79,marks:90},{min_pct:80,max_pct:84,marks:93},{min_pct:85,max_pct:89,marks:95},
+    {min_pct:90,max_pct:94,marks:97},{min_pct:95,max_pct:98,marks:99},{min_pct:99,max_pct:100,marks:100},
+  ];
+  const DISC_FACTORS = [
+    {key:'spoken', label:'Spoken<br/>Eng (20)', max:20},
+    {key:'uniform', label:'Uniform<br/>(20)', max:20},
+    {key:'punctual', label:'Punctual<br/>(20)', max:20},
+    {key:'behaviour', label:'Behav.<br/>(20)', max:20},
+    {key:'cocurr', label:'Co-Curr<br/>(10)', max:10},
+    {key:'property', label:'School<br/>Prop (10)', max:10},
+  ];
+
+  function calcAttMarks(daysPresent, workDays) {
+    if (daysPresent === '' || daysPresent === null || !workDays || Number(workDays) <= 0) return { pct: '', marks: '' };
+    const pct = Math.round((Number(daysPresent) / Number(workDays)) * 100);
+    const bands = (BOOT && BOOT.attendance_bands && BOOT.attendance_bands.length) ? BOOT.attendance_bands : DEFAULT_ATT_BANDS;
+    for (const b of bands) if (pct >= b.min_pct && pct <= b.max_pct) return { pct, marks: b.marks };
+    return { pct, marks: pct >= 99 ? 100 : 30 };
+  }
+
+  function cleanList(arr) {
+    return (arr || []).filter(x => String(x).toLowerCase().indexOf('weekly test') === -1);
+  }
+
+  function toast(msg, ms = 3200) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.style.display = 'block';
     clearTimeout(window.__toastTimer);
     window.__toastTimer = setTimeout(() => t.style.display = 'none', ms);
   }
-
   function actorTag_() {
     if (!PROFILE) return 'teacher';
     return PROFILE.name ? `${PROFILE.name} (${PROFILE.email})` : PROFILE.email;
   }
-
   function togglePin() {
     const inp = document.getElementById('loginPin');
     inp.type = inp.type === 'password' ? 'text' : 'password';
   }
 
-  /* THEME (DARK/LIGHT + BOARD: CISCE=BLUE, CBSE=GREEN) */
+  /* FORGOT PIN EMAIL OTP */
+  function openForgotModal() {
+    document.getElementById('otpEmail').value = document.getElementById('loginEmail').value.trim();
+    document.getElementById('otpStep2').classList.add('hidden');
+    document.getElementById('forgotModal').classList.remove('hidden');
+  }
+  function closeForgotModal() { document.getElementById('forgotModal').classList.add('hidden'); }
+  function requestOtp() {
+    const em = document.getElementById('otpEmail').value.trim();
+    if (!em) return toast('Enter your email address.');
+    toast('Sending OTP...');
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.error) return toast(res.error, 4500);
+      toast(res.message || 'OTP sent! Check your email inbox.', 4500);
+      document.getElementById('otpStep2').classList.remove('hidden');
+    }).withFailureHandler(e => toast('OTP error: ' + e.message, 4500)).sendPinResetOtp(em);
+  }
+  function submitOtpReset() {
+    const em = document.getElementById('otpEmail').value.trim();
+    const code = document.getElementById('otpCode').value.trim();
+    const np = document.getElementById('otpNewPin').value.trim();
+    toast('Resetting PIN...');
+    google.script.run.withSuccessHandler(res => {
+      if (res && res.error) return toast(res.error, 4500);
+      toast('PIN reset! Log in with your new PIN.', 4000);
+      document.getElementById('loginEmail').value = em;
+      document.getElementById('loginPin').value = np;
+      closeForgotModal();
+    }).withFailureHandler(e => toast('Reset error: ' + e.message, 4500)).resetPinWithOtp(em, code, np);
+  }
+
+  /* THEME */
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem('sva_theme', t);
   }
   function toggleTheme() {
-    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-    applyTheme(cur === 'dark' ? 'light' : 'dark');
+    applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
   }
   function setBoard(board) {
     SELECTED_BOARD = (board === 'CBSE') ? 'CBSE' : 'CISCE';
     document.documentElement.setAttribute('data-board', SELECTED_BOARD);
     localStorage.setItem('sva_board', SELECTED_BOARD);
-    const b1 = document.getElementById('loginBtnCISCE');
-    const b2 = document.getElementById('loginBtnCBSE');
-    if (b1 && b2) {
-      b1.classList.toggle('active', SELECTED_BOARD === 'CISCE');
-      b2.classList.toggle('active', SELECTED_BOARD === 'CBSE');
-    }
+    const b1 = document.getElementById('loginBtnCISCE'), b2 = document.getElementById('loginBtnCBSE');
+    if (b1 && b2) { b1.classList.toggle('active', SELECTED_BOARD === 'CISCE'); b2.classList.toggle('active', SELECTED_BOARD === 'CBSE'); }
     const sel = document.getElementById('boardSel');
     if (sel) sel.value = SELECTED_BOARD;
   }
   function setTerm(term) {
     SELECTED_TERM = term === 'SEM_2' ? 'SEM_2' : 'SEM_1';
     localStorage.setItem('sva_term', SELECTED_TERM);
-    document.querySelectorAll('#dashTermPills button').forEach(b =>
-      b.classList.toggle('active', b.dataset.t === SELECTED_TERM)
-    );
+    document.querySelectorAll('#dashTermPills button').forEach(b => b.classList.toggle('active', b.dataset.t === SELECTED_TERM));
     const tsel = document.getElementById('termSel');
     if (tsel) tsel.value = SELECTED_TERM;
     if (CURRENT_TAB === 'myuploads') renderMyDashboard();
     if (CURRENT_TAB === 'marks') loadMarksGrid();
-    if (CURRENT_TAB === 'ct') loadCTGrid();
+    if (CURRENT_TAB === 'attdisc') loadAttDiscGrid();
+    if (CURRENT_TAB === 'pd') loadPDGrid();
     updateHeaderInfo();
   }
 
-  /* STATE & HISTORY */
+  /* HISTORY & NAVIGATION */
   function saveNavState(patch) {
     try {
       const cur = JSON.parse(localStorage.getItem('sva_nav_state') || '{}');
@@ -638,30 +580,25 @@
     else if (CURRENT_SCREEN === 'profile') goScreen('portal');
     else goScreen('login');
   }
-
   function goScreen(name) {
     CURRENT_SCREEN = name;
     pushHistory_(name, name === 'portal' ? CURRENT_TAB : '');
-    ['login', 'profile', 'portal'].forEach(s =>
-      document.getElementById('screen-' + s).classList.toggle('hidden', s !== name)
-    );
+    ['login', 'profile', 'portal'].forEach(s => document.getElementById('screen-' + s).classList.toggle('hidden', s !== name));
     document.getElementById('appHeader').classList.toggle('hidden', name === 'login');
     if (PROFILE) saveNavState({ screen: name, board: SELECTED_BOARD, term: SELECTED_TERM });
     if (name === 'profile') buildProfileForm();
     if (name === 'portal') {
       const hasCT = PROFILE && PROFILE.classTeacherOf && PROFILE.classTeacherOf !== 'NA';
-      document.getElementById('navBtnCT').classList.toggle('hidden', !hasCT);
+      document.getElementById('navBtnAD').classList.toggle('hidden', !hasCT);
+      document.getElementById('navBtnPD').classList.toggle('hidden', !hasCT);
       updateHeaderInfo();
       populateClasses(getNavState().classId);
       setTerm(SELECTED_TERM);
     }
   }
-
   function updateHeaderInfo() {
-    const ctLabel = (PROFILE && PROFILE.classTeacherOf && PROFILE.classTeacherOf !== 'NA')
-      ? ` • CT: ${getClassDisplay(PROFILE.classTeacherOf)}` : '';
-    document.getElementById('hdrUserInfo').textContent =
-      `${PROFILE ? (PROFILE.name || PROFILE.email) : 'Teacher'}${ctLabel} • ${SELECTED_BOARD} • ${SELECTED_TERM}`;
+    const ctLabel = (PROFILE && PROFILE.classTeacherOf && PROFILE.classTeacherOf !== 'NA') ? ` • CT: ${getClassDisplay(PROFILE.classTeacherOf)}` : '';
+    document.getElementById('hdrUserInfo').textContent = `${PROFILE ? (PROFILE.name || PROFILE.email) : 'Teacher'}${ctLabel} • ${SELECTED_BOARD} • ${SELECTED_TERM}`;
   }
   function getClassDisplay(cid) {
     const c = BOOT && BOOT.classes.find(x => x.class_id === cid);
@@ -673,8 +610,12 @@
     document.querySelectorAll('.js-logo').forEach(img => img.src = DEFAULT_LOGO_URI);
     applyTheme(localStorage.getItem('sva_theme') || 'dark');
     setBoard(SELECTED_BOARD);
-
     google.script.run.withSuccessHandler(data => {
+      // Strip WEEKLY TEST client-side too as safety net
+      data.classes.forEach(c => {
+        c.subjects = cleanList(c.subjects);
+        c.pd_subjects = cleanList(c.pd_subjects);
+      });
       BOOT = data;
       const savedProf = localStorage.getItem('sva_profile');
       const remembered = localStorage.getItem('sva_remember') === '1';
@@ -682,15 +623,15 @@
         try {
           PROFILE = JSON.parse(savedProf);
           document.getElementById('loginEmail').value = PROFILE.email || '';
-          const remPin = localStorage.getItem('sva_saved_pin');
-          if (remPin) document.getElementById('loginPin').value = remPin;
+          const rp = localStorage.getItem('sva_saved_pin');
+          if (rp) document.getElementById('loginPin').value = rp;
         } catch (e) {}
       }
       if (remembered && PROFILE && PROFILE.name) {
         const st = getNavState();
         if (st.board) setBoard(st.board);
         if (st.term) SELECTED_TERM = st.term;
-        const target = (st.screen === 'profile') ? 'profile' : 'portal';
+        const target = st.screen === 'profile' ? 'profile' : 'portal';
         goScreen(target);
         if (target === 'portal' && st.tab && st.tab !== 'myuploads') {
           const btn = document.querySelector(`nav button[data-tab="${st.tab}"]`);
@@ -712,39 +653,25 @@
       if (res.error) return toast(res.error, 4000);
       PROFILE = res.profile;
       localStorage.setItem('sva_profile', JSON.stringify(PROFILE));
-      if (remember) {
-        localStorage.setItem('sva_remember', '1');
-        localStorage.setItem('sva_saved_pin', pin);
-      } else {
-        localStorage.removeItem('sva_remember');
-        localStorage.removeItem('sva_saved_pin');
-      }
-      if (res.isNew || !PROFILE.name) {
-        toast('Welcome! Please complete your profile.');
-        goScreen('profile');
-      } else {
-        toast(`Welcome, ${PROFILE.name}!`);
-        goScreen('portal');
-      }
+      if (remember) { localStorage.setItem('sva_remember', '1'); localStorage.setItem('sva_saved_pin', pin); }
+      else { localStorage.removeItem('sva_remember'); localStorage.removeItem('sva_saved_pin'); }
+      if (res.isNew || !PROFILE.name) { toast('Welcome! Please complete your profile.'); goScreen('profile'); }
+      else { toast(`Welcome, ${PROFILE.name}!`); goScreen('portal'); }
     }).withFailureHandler(e => toast('Login error: ' + e.message)).loginOrRegister(email, pin);
   }
   function doLogout() {
-    PROFILE = null;
-    NAV_HISTORY = [];
-    localStorage.removeItem('sva_profile');
-    localStorage.removeItem('sva_remember');
-    localStorage.removeItem('sva_saved_pin');
-    localStorage.removeItem('sva_nav_state');
+    PROFILE = null; NAV_HISTORY = [];
+    localStorage.removeItem('sva_profile'); localStorage.removeItem('sva_remember');
+    localStorage.removeItem('sva_saved_pin'); localStorage.removeItem('sva_nav_state');
     document.getElementById('loginPin').value = '';
     goScreen('login');
   }
 
-  /* PROFILE FORM (CLASS-WISE & SECTION-WISE SUBJECTS) */
+  /* PROFILE */
   function buildProfileForm() {
     if (!BOOT || !PROFILE) return;
     document.getElementById('profName').value = PROFILE.name || '';
     TEMP_CLASS_SUBJECTS = JSON.parse(JSON.stringify(PROFILE.classSubjects || {}));
-
     const ctSel = document.getElementById('profCT');
     ctSel.innerHTML = `<option value="NA">N.A. (Not Applicable)</option>`;
     BOOT.classes.forEach(c => {
@@ -753,7 +680,6 @@
       if (PROFILE.classTeacherOf === c.class_id) o.selected = true;
       ctSel.appendChild(o);
     });
-
     const renderGroup = (board, elId) => {
       const list = BOOT.classes.filter(c => c.board === board);
       document.getElementById(elId).innerHTML =
@@ -767,7 +693,6 @@
     renderClassWiseSubjects();
     document.getElementById('profCancelBtn').classList.toggle('hidden', !PROFILE.name);
   }
-
   function renderClassWiseSubjects() {
     document.querySelectorAll('.prof-cls-sub-card').forEach(card => {
       TEMP_CLASS_SUBJECTS[card.dataset.cid] = [...card.querySelectorAll('.prof-sub:checked')].map(i => i.value);
@@ -775,7 +700,7 @@
     const selectedCids = [...document.querySelectorAll('.prof-cls:checked')].map(i => i.value);
     const wrap = document.getElementById('profSubjectsWrap');
     if (!selectedCids.length) {
-      wrap.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:12px;border:1px dashed var(--border);border-radius:10px">Select one or more Classes/Sections above to pick the exact subjects you teach in each class.</div>`;
+      wrap.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:12px;border:1px dashed var(--border);border-radius:10px">Select classes above to choose exact subjects for each class.</div>`;
       return;
     }
     wrap.innerHTML = selectedCids.map(cid => {
@@ -784,23 +709,20 @@
       const chosen = new Set(TEMP_CLASS_SUBJECTS[cid] || []);
       return `<div class="prof-cls-sub-card" data-cid="${cid}" style="border:1.2px solid var(--border);border-radius:12px;padding:10px;margin-top:8px;background:var(--surface-alt)">
         <div style="font-size:12.5px;font-weight:800;margin-bottom:6px"><span class="board-tag ${c.board}">${c.board}</span> ${c.display_name}</div>
-        <div class="select-grid">${c.subjects.map(s =>
+        <div class="select-grid">${cleanList(c.subjects).map(s =>
           `<label class="chk-item" style="background:var(--surface)"><input type="checkbox" class="prof-sub" value="${s.replace(/"/g,'&quot;')}" ${chosen.has(s)?'checked':''} /> ${s}</label>`
         ).join('')}</div>
       </div>`;
     }).join('');
   }
-
   function saveProfile() {
     const name = document.getElementById('profName').value.trim();
     const ctOf = document.getElementById('profCT').value;
     const classesTeaching = [...document.querySelectorAll('.prof-cls:checked')].map(i => i.value);
-    const classSubjects = {};
-    const flatSubs = new Set();
+    const classSubjects = {}; const flatSubs = new Set();
     document.querySelectorAll('.prof-cls-sub-card').forEach(card => {
       const subs = [...card.querySelectorAll('.prof-sub:checked')].map(i => i.value);
-      classSubjects[card.dataset.cid] = subs;
-      subs.forEach(s => flatSubs.add(s));
+      classSubjects[card.dataset.cid] = subs; subs.forEach(s => flatSubs.add(s));
     });
     if (!name) return toast('Please enter your full name.');
     if (!classesTeaching.length && ctOf === 'NA') return toast('Select at least one class you teach.');
@@ -821,7 +743,7 @@
   function showTab(name, btn) {
     CURRENT_TAB = name;
     pushHistory_('portal', name);
-    ['myuploads', 'marks', 'ct'].forEach(k => document.getElementById('tab-' + k).classList.toggle('hidden', k !== name));
+    ['myuploads', 'marks', 'attdisc', 'pd'].forEach(k => document.getElementById('tab-' + k).classList.toggle('hidden', k !== name));
     document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     saveNavState({ screen: 'portal', tab: name, board: SELECTED_BOARD, term: SELECTED_TERM });
@@ -829,16 +751,16 @@
     document.getElementById('subjectBox').style.display = (name === 'marks') ? 'block' : 'none';
     if (name === 'myuploads') renderMyDashboard();
     if (name === 'marks') populateClasses(getNavState().classId);
-    if (name === 'ct') {
+    if (name === 'attdisc' || name === 'pd') {
       if (PROFILE.classTeacherOf && PROFILE.classTeacherOf !== 'NA') {
         const c = BOOT.classes.find(x => x.class_id === PROFILE.classTeacherOf);
         if (c) { setBoard(c.board); populateClasses(c.class_id); }
       }
-      loadCTGrid();
+      if (name === 'attdisc') loadAttDiscGrid(); else loadPDGrid();
     }
   }
 
-  /* PERSONALIZED DASHBOARD */
+  /* DASHBOARD */
   function renderMyDashboard() {
     if (!PROFILE || !BOOT) return;
     document.getElementById('myDashTitle').textContent = `Welcome, ${PROFILE.name || PROFILE.email}`;
@@ -852,9 +774,11 @@
         if (!mySet.has(c.class_id)) return;
         const allowed = Array.isArray(csMap[c.class_id]) ? new Set(csMap[c.class_id]) : new Set(PROFILE.subjectsTeaching || []);
         c.items.forEach(item => {
+          if (String(item.name).toLowerCase().indexOf('weekly test') !== -1) return;
           const isCTItem = item.name.startsWith('Attendance, Discipline');
           if (isCTItem && PROFILE.classTeacherOf === c.class_id) {
-            myTasks.push({ cid: c.class_id, cname: c.display_name, board: c.board, name: 'Class Teacher Panel', status: item.status, type: 'ct' });
+            myTasks.push({ cid: c.class_id, cname: c.display_name, board: c.board, name: 'Att & Discipline', status: item.status, type: 'attdisc' });
+            myTasks.push({ cid: c.class_id, cname: c.display_name, board: c.board, name: 'Personality Dev & Remarks', status: item.status, type: 'pd' });
           } else if (!isCTItem && (PROFILE.classesTeaching || []).includes(c.class_id) && allowed.has(item.name)) {
             myTasks.push({ cid: c.class_id, cname: c.display_name, board: c.board, name: item.name, status: item.status, type: 'marks' });
           }
@@ -872,17 +796,13 @@
               <div style="font-weight:800;margin:5px 0;font-size:13.5px">${t.name}</div>
               <span class="pill ${t.status==='SUBMITTED'?'ok':(t.status==='OVERDUE'?'over':'pend')}">${t.status}</span>
             </div>`).join('')
-        : `<p style="color:var(--muted);font-size:13px">No subjects assigned yet. Tap <b>👤 Profile</b> to select your classes &amp; subjects.</p>`;
+        : `<p style="color:var(--muted);font-size:13px">No subjects assigned yet. Tap <b>👤 Profile</b>.</p>`;
     }).getProgressDashboard(SELECTED_TERM);
   }
-
   function jumpToTask(board, cid, subName, type) {
-    setBoard(board);
-    saveNavState({ board, classId: cid, subject: subName });
-    if (type === 'ct') {
-      showTab('ct', document.querySelector('nav button[data-tab="ct"]'));
-    } else {
-      showTab('marks', document.querySelector('nav button[data-tab="marks"]'));
+    setBoard(board); saveNavState({ board, classId: cid, subject: subName });
+    showTab(type, document.querySelector(`nav button[data-tab="${type}"]`));
+    if (type === 'marks') {
       setTimeout(() => {
         const sel = document.getElementById('subjectSel');
         if ([...sel.options].some(o => o.value === subName)) { sel.value = subName; loadMarksGrid(); }
@@ -890,11 +810,7 @@
     }
   }
 
-  function onBoardSelectChange() {
-    setBoard(document.getElementById('boardSel').value);
-    populateClasses();
-  }
-
+  function onBoardSelectChange() { setBoard(document.getElementById('boardSel').value); populateClasses(); }
   function populateClasses(selectCid) {
     if (!BOOT || !PROFILE) return;
     const mySet = new Set([...(PROFILE.classesTeaching || [])]);
@@ -903,10 +819,8 @@
     const sel = document.getElementById('classSel');
     sel.innerHTML = '';
     if (!list.length) {
-      sel.innerHTML = `<option value="">-- No ${SELECTED_BOARD} classes in Profile --</option>`;
+      sel.innerHTML = `<option value="">-- No ${SELECTED_BOARD} classes --</option>`;
       CURRENT_CLASS = null;
-      document.getElementById('subjectSel').innerHTML = '';
-      document.getElementById('marksTableWrap').innerHTML = `<div style="padding:14px;color:var(--muted)">No ${SELECTED_BOARD} classes assigned in your Profile.</div>`;
       return;
     }
     list.forEach(c => {
@@ -917,56 +831,46 @@
     });
     onClassChange();
   }
-
   function onClassChange() {
     const cid = document.getElementById('classSel').value;
     CURRENT_CLASS = BOOT.classes.find(c => c.class_id === cid);
     if (!CURRENT_CLASS) return;
-    setBoard(CURRENT_CLASS.board);
-    updateHeaderInfo();
+    setBoard(CURRENT_CLASS.board); updateHeaderInfo();
     document.getElementById('modeNote').textContent = CURRENT_CLASS.graded_only
       ? 'Up to Std 2 — GRADED ONLY (No marks or %; Attendance X/Y + HPC Remarks)'
       : 'Std 3+ — Unit (20) + Sem (80) = 100 • Attendance & Discipline counted in %';
-
     const subSel = document.getElementById('subjectSel');
     subSel.innerHTML = '';
     const csMap = PROFILE.classSubjects || {};
     const assigned = Array.isArray(csMap[cid])
-      ? CURRENT_CLASS.subjects.filter(s => csMap[cid].includes(s))
-      : CURRENT_CLASS.subjects.filter(s => (PROFILE.subjectsTeaching || []).includes(s));
-
+      ? cleanList(CURRENT_CLASS.subjects).filter(s => csMap[cid].includes(s))
+      : cleanList(CURRENT_CLASS.subjects).filter(s => (PROFILE.subjectsTeaching || []).includes(s));
     if (!assigned.length && CURRENT_TAB === 'marks') {
       subSel.innerHTML = `<option value="">-- No subjects assigned --</option>`;
       document.getElementById('marksTableWrap').innerHTML = `<div style="padding:14px;color:var(--muted)">No subjects assigned for <b>${CURRENT_CLASS.display_name}</b>. Update in <b>👤 Profile</b>.</div>`;
       return;
     }
-    assigned.forEach(s => {
-      const o = document.createElement('option'); o.value = s; o.textContent = s;
-      subSel.appendChild(o);
-    });
+    assigned.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; subSel.appendChild(o); });
     if (CURRENT_TAB === 'marks') loadMarksGrid();
-    if (CURRENT_TAB === 'ct') loadCTGrid();
+    if (CURRENT_TAB === 'attdisc') loadAttDiscGrid();
+    if (CURRENT_TAB === 'pd') loadPDGrid();
   }
 
-  /* SUBJECT MARKS + AUTO DRAFT */
+  /* SUBJECT MARKS */
   function marksDraftKey_(cid, term, sub) { return `sva_draft_marks_${cid}_${term}_${sub}`; }
   function saveMarksDraft() {
     if (!CURRENT_CLASS) return;
-    const sub = document.getElementById('subjectSel').value;
-    if (!sub) return;
+    const sub = document.getElementById('subjectSel').value; if (!sub) return;
     const isGraded = CURRENT_CLASS.graded_only;
     const draft = {};
     document.querySelectorAll('#marksTableWrap tbody tr').forEach(tr => {
-      draft[tr.dataset.adm] = isGraded
-        ? { grade: tr.querySelector('.m-grade').value }
-        : { unit: tr.querySelector('.m-unit').value, sem: tr.querySelector('.m-sem').value };
+      draft[tr.dataset.adm] = isGraded ? { grade: tr.querySelector('.m-grade').value } : { unit: tr.querySelector('.m-unit').value, sem: tr.querySelector('.m-sem').value };
     });
     localStorage.setItem(marksDraftKey_(CURRENT_CLASS.class_id, SELECTED_TERM, sub), JSON.stringify(draft));
   }
   function loadMarksGrid() {
     if (!CURRENT_CLASS) return;
-    const sub = document.getElementById('subjectSel').value;
-    if (!sub) return;
+    const sub = document.getElementById('subjectSel').value; if (!sub) return;
     saveNavState({ classId: CURRENT_CLASS.class_id, subject: sub, board: CURRENT_CLASS.board, term: SELECTED_TERM });
     document.getElementById('marksTableWrap').innerHTML = '<div style="padding:12px">Loading marks...</div>';
     google.script.run.withSuccessHandler(existing => {
@@ -974,21 +878,17 @@
       try { draft = JSON.parse(localStorage.getItem(marksDraftKey_(CURRENT_CLASS.class_id, SELECTED_TERM, sub)) || '{}'); } catch (e) {}
       const students = BOOT.roster[CURRENT_CLASS.class_id] || [];
       const isGraded = CURRENT_CLASS.graded_only;
-      let html = `<table><thead><tr><th>Roll</th><th class="left">Student</th>`;
-      html += isGraded ? `<th>Grade</th>` : `<th>Unit<br/>(20)</th><th>Sem<br/>(80)</th><th>Total</th><th>Grd</th>`;
-      html += `</tr></thead><tbody>`;
+      let html = `<table><thead><tr><th>Roll</th><th class="left">Student</th>${isGraded ? '<th>Grade</th>' : '<th>Unit<br/>(20)</th><th>Sem<br/>(80)</th><th>Total</th><th>Grd</th>'}</tr></thead><tbody>`;
       students.forEach(st => {
-        const m = existing[st.a] || {};
-        const d = draft[st.a] || null;
+        const m = existing[st.a] || {}; const d = draft[st.a] || null;
         if (isGraded) {
           const gv = d ? d.grade : (m.grade || '');
-          html += `<tr data-adm="${st.a}" data-roll="${st.r}" data-name="${st.n}"><td>${st.r}</td><td class="left"><b>${st.n}</b><br/><small style="opacity:.65">${st.a}</small></td>
+          html += `<tr data-adm="${st.a}" data-roll="${st.r}" data-name="${st.n}"><td>${st.r}</td><td class="left"><b>${st.n}</b><br/><small style="opacity:.6">${st.a}</small></td>
             <td><select class="m-grade" onchange="saveMarksDraft()">${GRADES.map(g => `<option value="${g}" ${gv===g?'selected':''}>${g||'-'}</option>`).join('')}</select></td></tr>`;
         } else {
-          const uv = d ? d.unit : (m.unit ?? '');
-          const sv = d ? d.sem : (m.sem ?? '');
+          const uv = d ? d.unit : (m.unit ?? ''), sv = d ? d.sem : (m.sem ?? '');
           const tv = (uv !== '' || sv !== '') ? (Number(uv || 0) + Number(sv || 0)) : '';
-          html += `<tr data-adm="${st.a}" data-roll="${st.r}" data-name="${st.n}"><td>${st.r}</td><td class="left"><b>${st.n}</b><br/><small style="opacity:.65">${st.a}</small></td>
+          html += `<tr data-adm="${st.a}" data-roll="${st.r}" data-name="${st.n}"><td>${st.r}</td><td class="left"><b>${st.n}</b><br/><small style="opacity:.6">${st.a}</small></td>
             <td><input class="m-unit" type="number" min="0" max="20" value="${uv}" oninput="calcRow(this);saveMarksDraft()"/></td>
             <td><input class="m-sem" type="number" min="0" max="80" value="${sv}" oninput="calcRow(this);saveMarksDraft()"/></td>
             <td class="m-tot"><b>${tv}</b></td><td class="m-grd"><b>${tv!==''?gradeLocal(tv):''}</b></td></tr>`;
@@ -996,7 +896,7 @@
       });
       html += `</tbody></table>`;
       document.getElementById('marksTableWrap').innerHTML = html;
-      if (Object.keys(draft).length) toast('Restored unsaved marks draft.', 2200);
+      if (Object.keys(draft).length) toast('Restored unsaved marks draft.', 2000);
     }).getSubjectMarks(CURRENT_CLASS.class_id, SELECTED_TERM, sub);
   }
   function gradeLocal(pct) {
@@ -1010,13 +910,11 @@
     const u = tr.querySelector('.m-unit').value, s = tr.querySelector('.m-sem').value;
     if (u === '' && s === '') { tr.querySelector('.m-tot').innerHTML = ''; tr.querySelector('.m-grd').innerHTML = ''; return; }
     const tot = Number(u || 0) + Number(s || 0);
-    tr.querySelector('.m-tot').innerHTML = `<b>${tot}</b>`;
-    tr.querySelector('.m-grd').innerHTML = `<b>${gradeLocal(tot)}</b>`;
+    tr.querySelector('.m-tot').innerHTML = `<b>${tot}</b>`; tr.querySelector('.m-grd').innerHTML = `<b>${gradeLocal(tot)}</b>`;
   }
   function saveMarks() {
     if (!CURRENT_CLASS) return;
-    const sub = document.getElementById('subjectSel').value;
-    if (!sub) return toast('No subject selected.');
+    const sub = document.getElementById('subjectSel').value; if (!sub) return toast('No subject selected.');
     const isGraded = CURRENT_CLASS.graded_only;
     const entries = [...document.querySelectorAll('#marksTableWrap tbody tr')].map(tr => ({
       admissionNo: tr.dataset.adm, rollNo: tr.dataset.roll, studentName: tr.dataset.name,
@@ -1032,68 +930,170 @@
       .saveSubjectMarks(CURRENT_CLASS.class_id, SELECTED_TERM, sub, entries, actorTag_());
   }
 
-  /* CLASS TEACHER PANEL */
-  function loadCTGrid() {
+  /* TAB 3: ATTENDANCE & DISCIPLINE CALCULATOR (AUTO-SYNCS TO PD TAB) */
+  function loadAttDiscGrid() {
     if (!CURRENT_CLASS) return;
     if (PROFILE.classTeacherOf !== CURRENT_CLASS.class_id) {
-      document.getElementById('ctTableWrap').innerHTML = `<div style="padding:14px;color:var(--muted)">Class Teacher Panel is available only for your assigned class (${getClassDisplay(PROFILE.classTeacherOf)}).</div>`;
+      document.getElementById('adTableWrap').innerHTML = `<div style="padding:14px;color:var(--muted)">Available only for your Class Teacher class (${getClassDisplay(PROFILE.classTeacherOf)}).</div>`;
       return;
     }
-    document.getElementById('ctTableWrap').innerHTML = '<div style="padding:12px">Loading Class Teacher data...</div>';
+    document.getElementById('adTableWrap').innerHTML = '<div style="padding:12px">Loading Attendance &amp; Discipline...</div>';
     google.script.run.withSuccessHandler(existing => {
+      CT_CACHE = existing || {};
       const students = BOOT.roster[CURRENT_CLASS.class_id] || [];
       const isGraded = CURRENT_CLASS.graded_only;
+      const wdDefault = students.map(s => (CT_CACHE[s.a] || {}).workingDays).find(v => v) || 94;
+      document.getElementById('globalWorkDays').value = wdDefault;
+
+      let html = `<table><thead><tr><th>Roll</th><th class="left">Student</th><th>Days<br/>Present</th><th>Work<br/>Days</th><th>Att %</th>`;
+      if (!isGraded) {
+        html += `<th>Att<br/>Marks</th>`;
+        DISC_FACTORS.forEach(f => html += `<th>${f.label}</th>`);
+        html += `<th>Disc<br/>Total</th>`;
+      }
+      html += `</tr></thead><tbody>`;
+      students.forEach(st => {
+        const d = CT_CACHE[st.a] || {};
+        const dp = d.daysPresent ?? '';
+        const wd = d.workingDays || wdDefault;
+        const att = calcAttMarks(dp, wd);
+        const discObj = d.discipline || {};
+        let discSum = 0, hasDisc = false;
+        DISC_FACTORS.forEach(f => {
+          const v = discObj[f.key];
+          if (v !== '' && v !== undefined && v !== null && !isNaN(v)) { discSum += Number(v); hasDisc = true; }
+        });
+        if (!hasDisc && discObj.total !== undefined && discObj.total !== '') { discSum = Number(discObj.total); hasDisc = true; }
+        html += `<tr data-adm="${st.a}" data-roll="${st.r}">
+          <td>${st.r}</td><td class="left"><b>${st.n}</b></td>
+          <td><input class="ad-dp" type="number" min="0" max="365" value="${dp}" oninput="recalcADRow(this)"/></td>
+          <td><input class="ad-wd" type="number" min="1" max="365" value="${wd}" oninput="recalcADRow(this)"/></td>
+          <td class="ad-pct"><b>${att.pct !== '' ? att.pct + '%' : ''}</b></td>`;
+        if (!isGraded) {
+          html += `<td class="ad-mk"><span class="sync-badge">${att.marks !== '' ? att.marks : '-'}</span></td>`;
+          DISC_FACTORS.forEach(f => {
+            const v = discObj[f.key] !== undefined ? discObj[f.key] : '';
+            html += `<td><input class="ad-disc" data-fk="${f.key}" type="number" min="0" max="${f.max}" value="${v}" oninput="recalcADRow(this)"/></td>`;
+          });
+          html += `<td class="ad-dtot"><span class="sync-badge">${hasDisc ? discSum : '-'}</span></td>`;
+        }
+        html += `</tr>`;
+      });
+      html += `</tbody></table>`;
+      document.getElementById('adTableWrap').innerHTML = html;
+    }).getClassTeacherData(CURRENT_CLASS.class_id, SELECTED_TERM);
+  }
+  function applyGlobalWorkingDays() {
+    const wd = document.getElementById('globalWorkDays').value;
+    document.querySelectorAll('#adTableWrap tbody tr').forEach(tr => {
+      const wdi = tr.querySelector('.ad-wd');
+      if (wdi) { wdi.value = wd; recalcADRow(wdi); }
+    });
+  }
+  function recalcADRow(inp) {
+    const tr = inp.closest('tr');
+    const dp = tr.querySelector('.ad-dp').value;
+    const wd = tr.querySelector('.ad-wd').value;
+    const att = calcAttMarks(dp, wd);
+    tr.querySelector('.ad-pct').innerHTML = `<b>${att.pct !== '' ? att.pct + '%' : ''}</b>`;
+    const mk = tr.querySelector('.ad-mk');
+    if (mk) mk.innerHTML = `<span class="sync-badge">${att.marks !== '' ? att.marks : '-'}</span>`;
+    let sum = 0, any = false;
+    tr.querySelectorAll('.ad-disc').forEach(i => { if (i.value !== '' && !isNaN(i.value)) { sum += Number(i.value); any = true; } });
+    const dt = tr.querySelector('.ad-dtot');
+    if (dt) dt.innerHTML = `<span class="sync-badge">${any ? sum : '-'}</span>`;
+  }
+  function saveAttDisc() {
+    if (!CURRENT_CLASS) return;
+    const entries = [...document.querySelectorAll('#adTableWrap tbody tr')].map(tr => {
+      const adm = tr.dataset.adm;
+      const old = CT_CACHE[adm] || {};
+      const dp = tr.querySelector('.ad-dp').value;
+      const wd = tr.querySelector('.ad-wd').value;
+      const discipline = {};
+      tr.querySelectorAll('.ad-disc').forEach(i => { if (i.value !== '') discipline[i.dataset.fk] = Number(i.value); });
+      const att = calcAttMarks(dp, wd);
+      CT_CACHE[adm] = Object.assign({}, old, { daysPresent: dp, workingDays: wd, attendanceMarks: att.marks, discipline });
+      return {
+        admissionNo: adm, rollNo: tr.dataset.roll,
+        daysPresent: dp, workingDays: wd, discipline,
+        pdGrades: old.pdGrades || {}, remarks: old.remarks || {},
+      };
+    });
+    toast('Saving & syncing Attendance & Discipline...');
+    google.script.run.withSuccessHandler(() => toast('Saved & synced to Personality Dev tab!'))
+      .withFailureHandler(e => toast('Save error: ' + e.message))
+      .saveClassTeacherData(CURRENT_CLASS.class_id, SELECTED_TERM, entries, actorTag_());
+  }
+
+  /* TAB 4: PERSONALITY DEV & REMARKS (DISPLAYS AUTO-SYNCED ATT & DISC MARKS) */
+  function loadPDGrid() {
+    if (!CURRENT_CLASS) return;
+    if (PROFILE.classTeacherOf !== CURRENT_CLASS.class_id) {
+      document.getElementById('pdTableWrap').innerHTML = `<div style="padding:14px;color:var(--muted)">Available only for your Class Teacher class (${getClassDisplay(PROFILE.classTeacherOf)}).</div>`;
+      return;
+    }
+    document.getElementById('pdTableWrap').innerHTML = '<div style="padding:12px">Loading Personality Development...</div>';
+    google.script.run.withSuccessHandler(existing => {
+      CT_CACHE = existing || {};
+      const students = BOOT.roster[CURRENT_CLASS.class_id] || [];
+      const isGraded = CURRENT_CLASS.graded_only;
+      const pds = cleanList(CURRENT_CLASS.pd_subjects);
       const gkey = CURRENT_CLASS.grade_key.replace('CLASS_', 'Class_').replace('NURSERY','Nursery');
       const hpcLists = (BOOT.hpc_dropdowns[CURRENT_CLASS.board] || {})[gkey] || {};
       const genOpts = Object.entries(BOOT.general_remarks).map(([cat, list]) =>
         `<optgroup label="${cat}">${list.map(r => `<option value="${r.replace(/"/g,'&quot;')}">${r}</option>`).join('')}</optgroup>`
       ).join('');
-      let html = `<table><thead><tr><th>Roll</th><th class="left">Name</th><th>Days<br/>Present</th><th>Work<br/>Days</th>`;
-      if (!isGraded) html += `<th>Disc<br/>(100)</th>`;
-      CURRENT_CLASS.pd_subjects.forEach(p => html += `<th>${p}</th>`);
+      let html = `<table><thead><tr><th>Roll</th><th class="left">Student</th><th>Synced<br/>Attendance</th>${isGraded ? '' : '<th>Synced<br/>Disc (100)</th>'}`;
+      pds.forEach(p => html += `<th>${p}</th>`);
       if (isGraded) BOOT.hpc_domains.forEach(d => html += `<th>${d.label}</th>`);
       else html += `<th>General Remark</th>`;
       html += `</tr></thead><tbody>`;
       students.forEach(st => {
-        const d = existing[st.a] || {};
+        const d = CT_CACHE[st.a] || {};
+        const att = calcAttMarks(d.daysPresent ?? '', d.workingDays || 94);
+        const attDisp = d.daysPresent !== '' && d.daysPresent !== undefined
+          ? (isGraded ? `${d.daysPresent}/${d.workingDays||94}` : `${d.daysPresent}/${d.workingDays||94} → ${att.marks}`)
+          : '-';
+        const discDisp = (d.disciplineTotal !== '' && d.disciplineTotal !== undefined) ? d.disciplineTotal : '-';
         html += `<tr data-adm="${st.a}" data-roll="${st.r}"><td>${st.r}</td><td class="left"><b>${st.n}</b></td>
-          <td><input class="ct-dp" type="number" min="0" value="${d.daysPresent ?? ''}" /></td>
-          <td><input class="ct-wd" type="number" min="1" value="${d.workingDays ?? 94}" /></td>`;
-        if (!isGraded) html += `<td><input class="ct-disc" type="number" min="0" max="100" value="${d.disciplineTotal ?? ''}" /></td>`;
-        CURRENT_CLASS.pd_subjects.forEach(p => {
+          <td><span class="sync-badge">${attDisp}</span></td>`;
+        if (!isGraded) html += `<td><span class="sync-badge">${discDisp}</span></td>`;
+        pds.forEach(p => {
           const val = (d.pdGrades || {})[p] || '';
-          html += `<td><select class="ct-pd" data-pd="${p}">${GRADES.map(g => `<option value="${g}" ${val===g?'selected':''}>${g||'-'}</option>`).join('')}</select></td>`;
+          html += `<td><select class="pd-sel" data-pd="${p}">${GRADES.map(g => `<option value="${g}" ${val===g?'selected':''}>${g||'-'}</option>`).join('')}</select></td>`;
         });
         if (isGraded) {
           BOOT.hpc_domains.forEach(dom => {
             const list = hpcLists[dom.key.replace('HPC_', '')] || hpcLists[dom.key] || [];
             const val = (d.remarks || {})[dom.key] || '';
-            html += `<td><select class="ct-rem" data-rk="${dom.key}" style="min-width:160px"><option value="">-- Select --</option>${list.map(x => `<option value="${x.replace(/"/g,'&quot;')}" ${val===x?'selected':''}>${x}</option>`).join('')}</select></td>`;
+            html += `<td><select class="pd-rem" data-rk="${dom.key}" style="min-width:160px"><option value="">-- Select --</option>${list.map(x => `<option value="${x.replace(/"/g,'&quot;')}" ${val===x?'selected':''}>${x}</option>`).join('')}</select></td>`;
           });
         } else {
           const val = (d.remarks || {}).general || '';
-          html += `<td><select class="ct-rem" data-rk="general" style="min-width:230px"><option value="">-- Select Remark --</option>${genOpts.replace(`value="${val.replace(/"/g,'&quot;')}"`, `value="${val.replace(/"/g,'&quot;')}" selected`)}</select></td>`;
+          html += `<td><select class="pd-rem" data-rk="general" style="min-width:230px"><option value="">-- Select Remark --</option>${genOpts.replace(`value="${val.replace(/"/g,'&quot;')}"`, `value="${val.replace(/"/g,'&quot;')}" selected`)}</select></td>`;
         }
         html += `</tr>`;
       });
       html += `</tbody></table>`;
-      document.getElementById('ctTableWrap').innerHTML = html;
+      document.getElementById('pdTableWrap').innerHTML = html;
     }).getClassTeacherData(CURRENT_CLASS.class_id, SELECTED_TERM);
   }
-  function saveCT() {
+  function savePD() {
     if (!CURRENT_CLASS) return;
-    const entries = [...document.querySelectorAll('#ctTableWrap tbody tr')].map(tr => {
-      const pdGrades = {}; tr.querySelectorAll('.ct-pd').forEach(s => { if (s.value) pdGrades[s.dataset.pd] = s.value; });
-      const remarks = {}; tr.querySelectorAll('.ct-rem').forEach(s => { if (s.value) remarks[s.dataset.rk] = s.value; });
-      const discInp = tr.querySelector('.ct-disc');
+    const entries = [...document.querySelectorAll('#pdTableWrap tbody tr')].map(tr => {
+      const adm = tr.dataset.adm;
+      const old = CT_CACHE[adm] || {};
+      const pdGrades = {}; tr.querySelectorAll('.pd-sel').forEach(s => { if (s.value) pdGrades[s.dataset.pd] = s.value; });
+      const remarks = {}; tr.querySelectorAll('.pd-rem').forEach(s => { if (s.value) remarks[s.dataset.rk] = s.value; });
       return {
-        admissionNo: tr.dataset.adm, rollNo: tr.dataset.roll,
-        daysPresent: tr.querySelector('.ct-dp').value, workingDays: tr.querySelector('.ct-wd').value,
-        discipline: discInp && discInp.value !== '' ? { total: Number(discInp.value) } : {}, pdGrades, remarks,
+        admissionNo: adm, rollNo: tr.dataset.roll,
+        daysPresent: old.daysPresent ?? '', workingDays: old.workingDays ?? '',
+        discipline: old.discipline || {}, pdGrades, remarks,
       };
     });
-    toast('Saving Class Teacher data...');
-    google.script.run.withSuccessHandler(() => toast('Class Teacher data saved!'))
+    toast('Saving PD & Remarks...');
+    google.script.run.withSuccessHandler(() => toast('Personality Dev & Remarks saved!'))
       .withFailureHandler(e => toast('Save error: ' + e.message))
       .saveClassTeacherData(CURRENT_CLASS.class_id, SELECTED_TERM, entries, actorTag_());
   }
