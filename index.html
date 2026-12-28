@@ -407,7 +407,6 @@
           <div><label class="fld">Term</label><select id="termSel" onchange="setTerm(this.value)"><option value="SEM_1">SEM 1</option><option value="SEM_2">SEM 2</option></select></div>
           <div id="subjectBox"><label class="fld">Subject</label><select id="subjectSel" onchange="loadMarksGrid()"></select></div>
         </div>
-        <div id="modeNote" style="font-size:12px;color:var(--primary);font-weight:700;margin-top:8px"></div>
       </div>
 
       <!-- TAB 2: ENTER MARKS -->
@@ -856,9 +855,6 @@
     CURRENT_CLASS = BOOT.classes.find(c => c.class_id === cid);
     if (!CURRENT_CLASS) return;
     setBoard(CURRENT_CLASS.board); updateHeaderInfo();
-    document.getElementById('modeNote').textContent = CURRENT_CLASS.graded_only
-      ? 'Up to Std 2 — GRADED ONLY (No marks or %; Attendance X/Y + HPC Remarks)'
-      : 'Std 3+ — Unit (20) + Sem (80) = 100 • Attendance & Discipline counted in %';
     const subSel = document.getElementById('subjectSel');
     subSel.innerHTML = '';
     const csMap = PROFILE.classSubjects || {};
