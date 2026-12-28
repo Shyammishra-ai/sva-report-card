@@ -242,7 +242,8 @@
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%);
     }
 
-    .sync-badge { background: rgba(20,184,166,0.16); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .sync-badge { background: rgba(20,184,166,0.16); color: var(--accent); border: 1.2px solid var(--accent); border-radius: 8px; padding: 6px 8px; min-width: 52px; font-size: 13px; font-weight: 800; display: inline-block; text-align: center; }
+    th.col-wide, td.col-wide { min-width: 70px; width: 70px; }
 
     .scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
@@ -966,17 +967,17 @@
       const wdDefault = students.map(s => (CT_CACHE[s.a] || {}).workingDays).find(v => v) || 94;
       document.getElementById('globalWorkDays').value = wdDefault;
 
-      let html = `<table><thead><tr><th>Roll</th><th class="left">Student</th><th>Days<br/>Present</th><th>Work<br/>Days</th><th>Att %</th>`;
+      let html = `<table><thead><tr><th>Roll</th><th class="left">Student</th><th>Days<br/>Present</th><th class="col-wide">Att %</th>`;
       if (!isGraded) {
-        html += `<th>Att<br/>Marks</th>`;
+        html += `<th class="col-wide">Att<br/>Marks</th>`;
         DISC_FACTORS.forEach(f => html += `<th>${f.label}</th>`);
-        html += `<th>Disc<br/>Total</th>`;
+        html += `<th class="col-wide">Disc<br/>Total</th>`;
       }
       html += `</tr></thead><tbody>`;
       students.forEach(st => {
         const d = CT_CACHE[st.a] || {};
         const dp = d.daysPresent ?? '';
-        const wd = d.workingDays || wdDefault;
+        const wd = wdDefault;
         const att = calcAttMarks(dp, wd);
         const discObj = d.discipline || {};
         let discSum = 0, hasDisc = false;
@@ -988,15 +989,14 @@
         html += `<tr data-adm="${st.a}" data-roll="${st.r}">
           <td>${st.r}</td><td class="left"><b>${st.n}</b></td>
           <td><input class="ad-dp" type="number" min="0" max="365" value="${dp}" oninput="recalcADRow(this)"/></td>
-          <td><input class="ad-wd" type="number" min="1" max="365" value="${wd}" oninput="recalcADRow(this)"/></td>
-          <td class="ad-pct"><b>${att.pct !== '' ? att.pct + '%' : ''}</b></td>`;
+          <td class="ad-pct col-wide"><span class="sync-badge">${att.pct !== '' ? att.pct + '%' : '-'}</span></td>`;
         if (!isGraded) {
-          html += `<td class="ad-mk"><span class="sync-badge">${att.marks !== '' ? att.marks : '-'}</span></td>`;
+          html += `<td class="ad-mk col-wide"><span class="sync-badge">${att.marks !== '' ? att.marks : '-'}</span></td>`;
           DISC_FACTORS.forEach(f => {
             const v = discObj[f.key] !== undefined ? discObj[f.key] : '';
             html += `<td><input class="ad-disc" data-fk="${f.key}" type="number" min="0" max="${f.max}" value="${v}" oninput="recalcADRow(this)"/></td>`;
           });
-          html += `<td class="ad-dtot"><span class="sync-badge">${hasDisc ? discSum : '-'}</span></td>`;
+          html += `<td class="ad-dtot col-wide"><span class="sync-badge">${hasDisc ? discSum : '-'}</span></td>`;
         }
         html += `</tr>`;
       });
@@ -1005,18 +1005,17 @@
     }).getClassTeacherData(CURRENT_CLASS.class_id, SELECTED_TERM);
   }
   function applyGlobalWorkingDays() {
-    const wd = document.getElementById('globalWorkDays').value;
     document.querySelectorAll('#adTableWrap tbody tr').forEach(tr => {
-      const wdi = tr.querySelector('.ad-wd');
-      if (wdi) { wdi.value = wd; recalcADRow(wdi); }
+      const dpi = tr.querySelector('.ad-dp');
+      if (dpi) recalcADRow(dpi);
     });
   }
   function recalcADRow(inp) {
     const tr = inp.closest('tr');
     const dp = tr.querySelector('.ad-dp').value;
-    const wd = tr.querySelector('.ad-wd').value;
+    const wd = document.getElementById('globalWorkDays').value;
     const att = calcAttMarks(dp, wd);
-    tr.querySelector('.ad-pct').innerHTML = `<b>${att.pct !== '' ? att.pct + '%' : ''}</b>`;
+    tr.querySelector('.ad-pct').innerHTML = `<span class="sync-badge">${att.pct !== '' ? att.pct + '%' : '-'}</span>`;
     const mk = tr.querySelector('.ad-mk');
     if (mk) mk.innerHTML = `<span class="sync-badge">${att.marks !== '' ? att.marks : '-'}</span>`;
     let sum = 0, any = false;
@@ -1026,11 +1025,11 @@
   }
   function saveAttDisc() {
     if (!CURRENT_CLASS) return;
+    const wd = document.getElementById('globalWorkDays').value;
     const entries = [...document.querySelectorAll('#adTableWrap tbody tr')].map(tr => {
       const adm = tr.dataset.adm;
       const old = CT_CACHE[adm] || {};
       const dp = tr.querySelector('.ad-dp').value;
-      const wd = tr.querySelector('.ad-wd').value;
       const discipline = {};
       tr.querySelectorAll('.ad-disc').forEach(i => { if (i.value !== '') discipline[i.dataset.fk] = Number(i.value); });
       const att = calcAttMarks(dp, wd);
