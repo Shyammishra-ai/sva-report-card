@@ -139,7 +139,11 @@
     .pill-input { position: relative; margin-bottom: 12px; }
     .pill-input svg.ico-l { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: rgba(255,255,255,0.9); fill: none; stroke-width: 1.9; }
     .pill-input .eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.85); cursor: pointer; font-size: 15px; padding: 4px; }
-    .pill-input input { width: 100%; padding: 12px 42px 12px 44px; border-radius: 999px; border: 1.4px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); color: #fff; font-size: 14px; outline: none; }
+    .pill-input input[type=email], .pill-input input[type=password], .pill-input input[type=text] {
+      width: 100%; padding: 12px 44px 12px 44px !important; border-radius: 999px !important;
+      border: 1.4px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 14px; outline: none;
+    }
     .pill-input input::placeholder { color: rgba(255,255,255,0.72); }
     .pill-input input:focus { border-color: var(--gold-1); }
 
