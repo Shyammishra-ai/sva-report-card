@@ -13,15 +13,22 @@
           if (prop === 'withSuccessHandler') return (fn) => { okCb = fn; return proxy; };
           if (prop === 'withFailureHandler') return (fn) => { errCb = fn; return proxy; };
           return (...args) => {
+            const token = localStorage.getItem('sva_token') || '';
             fetch(SVA_API_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ fn: prop, args }),
+              body: JSON.stringify({ fn: prop, args, token }),
             })
             .then(r => r.json())
             .then(j => {
-              if (j && j.__err) errCb(new Error(j.__err));
-              else okCb(j ? j.data : null);
+              if (j && j.__err) {
+                if (j.__err === 'SESSION_EXPIRED' && typeof window.onSvaSessionExpired_ === 'function') {
+                  window.onSvaSessionExpired_();
+                }
+                errCb(new Error(j.__err));
+              } else {
+                okCb(j ? j.data : null);
+              }
             })
             .catch(e => errCb(e));
           };
@@ -624,29 +631,38 @@
     return c ? c.display_name : cid;
   }
 
+  window.onSvaSessionExpired_ = function() {
+    localStorage.removeItem('sva_token');
+    if (PROFILE) {
+      PROFILE = null;
+      toast('Session expired — please log in again.', 4000);
+      goScreen('login');
+    }
+  };
+
   /* INIT */
   function init() {
     document.querySelectorAll('.js-logo').forEach(img => img.src = DEFAULT_LOGO_URI);
     applyTheme(localStorage.getItem('sva_theme') || 'dark');
     setBoard(SELECTED_BOARD);
-    google.script.run.withSuccessHandler(data => {
-      // Strip WEEKLY TEST client-side too as safety net
-      data.classes.forEach(c => {
-        c.subjects = cleanList(c.subjects);
-        c.pd_subjects = cleanList(c.pd_subjects);
-      });
-      BOOT = data;
-      const savedProf = localStorage.getItem('sva_profile');
-      const remembered = localStorage.getItem('sva_remember') === '1';
-      if (savedProf) {
-        try {
-          PROFILE = JSON.parse(savedProf);
-          document.getElementById('loginEmail').value = PROFILE.email || '';
-          const rp = localStorage.getItem('sva_saved_pin');
-          if (rp) document.getElementById('loginPin').value = rp;
-        } catch (e) {}
-      }
-      if (remembered && PROFILE && PROFILE.name) {
+
+    const savedProf = localStorage.getItem('sva_profile');
+    const savedToken = localStorage.getItem('sva_token');
+    const remembered = localStorage.getItem('sva_remember') === '1';
+    if (savedProf) {
+      try {
+        PROFILE = JSON.parse(savedProf);
+        document.getElementById('loginEmail').value = PROFILE.email || '';
+      } catch (e) {}
+    }
+
+    if (remembered && savedToken && PROFILE && PROFILE.name) {
+      google.script.run.withSuccessHandler(data => {
+        data.classes.forEach(c => {
+          c.subjects = cleanList(c.subjects);
+          c.pd_subjects = cleanList(c.pd_subjects);
+        });
+        BOOT = data;
         const st = getNavState();
         if (st.board) setBoard(st.board);
         if (st.term) SELECTED_TERM = st.term;
@@ -656,8 +672,13 @@
           const btn = document.querySelector(`nav button[data-tab="${st.tab}"]`);
           if (btn && !btn.classList.contains('hidden')) showTab(st.tab, btn);
         }
-      }
-    }).withFailureHandler(err => toast('Connection error: ' + err.message, 5000)).getBootstrapData();
+      }).withFailureHandler(() => {
+        // Fallback cleanly to login screen if token expired
+        goScreen('login');
+      }).getBootstrapData();
+    } else {
+      google.script.run.withSuccessHandler(() => {}).withFailureHandler(() => {}).getPublicInfo();
+    }
   }
 
   /* LOGIN / LOGOUT */
@@ -670,16 +691,29 @@
     toast('Signing in...');
     google.script.run.withSuccessHandler(res => {
       if (res.error) return toast(res.error, 4000);
+      if (res.token) localStorage.setItem('sva_token', res.token);
       PROFILE = res.profile;
       localStorage.setItem('sva_profile', JSON.stringify(PROFILE));
-      if (remember) { localStorage.setItem('sva_remember', '1'); localStorage.setItem('sva_saved_pin', pin); }
-      else { localStorage.removeItem('sva_remember'); localStorage.removeItem('sva_saved_pin'); }
-      if (res.isNew || !PROFILE.name) { toast('Welcome! Please complete your profile.'); goScreen('profile'); }
-      else { toast(`Welcome, ${PROFILE.name}!`); goScreen('portal'); }
+      if (remember) localStorage.setItem('sva_remember', '1');
+      else localStorage.removeItem('sva_remember');
+      localStorage.removeItem('sva_saved_pin');
+      // Fetch full authenticated bootstrap data right after login
+      google.script.run.withSuccessHandler(data => {
+        data.classes.forEach(c => {
+          c.subjects = cleanList(c.subjects);
+          c.pd_subjects = cleanList(c.pd_subjects);
+        });
+        BOOT = data;
+        if (res.isNew || !PROFILE.name) { toast('Welcome! Please complete your profile.'); goScreen('profile'); }
+        else { toast(`Welcome, ${PROFILE.name}!`); goScreen('portal'); }
+      }).withFailureHandler(e => toast('Data load error: ' + e.message, 5000)).getBootstrapData();
     }).withFailureHandler(e => toast('Login error: ' + e.message)).loginOrRegister(email, pin);
   }
   function doLogout() {
-    PROFILE = null; NAV_HISTORY = [];
+    const tok = localStorage.getItem('sva_token') || '';
+    if (tok) google.script.run.withSuccessHandler(()=>{}).withFailureHandler(()=>{}).logoutSession(tok);
+    PROFILE = null; NAV_HISTORY = []; BOOT = null;
+    localStorage.removeItem('sva_token');
     localStorage.removeItem('sva_profile'); localStorage.removeItem('sva_remember');
     localStorage.removeItem('sva_saved_pin'); localStorage.removeItem('sva_nav_state');
     document.getElementById('loginPin').value = '';
